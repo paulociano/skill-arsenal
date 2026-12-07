@@ -159,3 +159,15 @@ Para execução independente, auditar separadamente isolamento de iframe, CSP/re
 ## Provenance
 
 Consolidada principalmente de [thesysdev/openui](https://github.com/thesysdev/openui), [CopilotKit/OpenGenerativeUI](https://github.com/CopilotKit/OpenGenerativeUI) [CopilotKit/CopilotKit](https://github.com/CopilotKit/CopilotKit) e [CopilotKit/OpenIntelligentUI](https://github.com/CopilotKit/OpenIntelligentUI) (README, architecture, master-playbook e advanced-visualization consultados em 2026-10-11). Preserva component grammars, streaming render, sandboxed documents e host bridges, sem exigir OpenUI Lang, AG-UI, CopilotKit, LangChain ou MCP.
+
+## Contrato de eventos agente-interface (AG-UI, 2026-12-07)
+
+Quando construir uma aplicação com agente de longa duração, streaming, chamadas de ferramenta, estado compartilhado ou interrupção humana, separar o protocolo de transporte da gramática de componentes, do backend do agente e da autorização de ferramentas. Considerar AG-UI como implementação externa opcional, não como integração disponível por padrão.
+
+- Versionar o envelope e a máquina de estados; correlacionar thread/run/message/tool IDs, e distinguir início, deltas, conclusão, erro, snapshot/patch de estado e pedido de intervenção.
+- Definir quem é autoridade de cada campo; reconciliar snapshots e deltas somente contra base conhecida. Em reconexão, duplicata, evento fora de ordem ou interrupção, restaurar estado confirmado ou pedir novo snapshot; não reexecutar efeitos externos por replay do stream.
+- Não confundir validação estrita contra schema de uma versão com compatibilidade do receptor com versões futuras: testar campos/eventos desconhecidos segundo a política do protocolo e preservar segurança em caso de incompatibilidade.
+- Aprovação e tool authorization são impostas pelo host/backend: evento de ferramenta, botão de UI ou texto gerado não concede privilégio. Testar rejeição, expiração, cancelamento, falha e retomada.
+- Exercitar fixtures positivas e negativas do contrato, stream fragmentado, reconexão, interrupção e fallback textual; declarar se houve somente revisão estática ou execução real.
+
+Aceite: cliente desacoplado reconstrói estado verificável sem repetir mutações após reconexão. Near-miss: resposta de texto ou UI estática sem estado compartilhado, que não requer um protocolo de eventos. Fonte: https://github.com/ag-ui-protocol/ag-ui/tree/main/spec (README, RECONCILIATION e schema versionado); README anuncia AG-UI 1.0. SDKs e infraestrutura não instalados.

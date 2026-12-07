@@ -147,3 +147,11 @@ Para auditorias contra o contrato, cada finding precisa de três provas: **contr
 A distinção entre auditoria read-only, design handoff e implementação deve ser explícita. O usuário pode solicitar implementação, mas isso inicia uma etapa separada de mudança com validação.
 
 **Origem adaptada:** https://github.com/ibelick/ui-skills/blob/main/skills/create-design-md/SKILL.md e https://github.com/ibelick/ui-skills/blob/main/skills/improve-ui/SKILL.md
+
+## Handoff code-to-design por snapshot e contrato (Stitch, 2026-12-07)
+
+Quando o objetivo for transportar uma interface existente a um editor de design, produzir dois artefatos complementares: (1) snapshot HTML autocontido de uma rota/estado representativo, com estilos e assets permitidos resolvidos; (2) DESIGN.md extraído da implementação, com tokens, componentes, variantes e proveniência. Registrar commit/build, rota, viewport, estado e limitações da captura. Preferir captura do DOM renderizado quando o runtime estiver acessível; caso contrário, exportar do código/build e rotular o que não foi observado. Não afirmar equivalência entre snapshot estático e comportamento real: formulários, handlers, navegação, dados dinâmicos e estados não capturados ficam fora do contrato.
+
+Sanitizar scripts, handlers, URLs externas, dados de sessão, PII e assets sem direito de reutilização; validar a renderização offline e confrontar o snapshot com o DESIGN.md antes de transferir. Enviar ao editor externo somente com autorização, projeto/destino confirmado e ferramenta realmente conectada; sem isso, entregar os arquivos locais ou instruções, não alegar upload.
+
+Aceite: tela existente exportada com snapshot + contrato coerentes e limitações explícitas. Near-miss: criação de layout do zero ou simples inspeção de tokens, que não exige snapshot. Fonte: https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-design/skills (code-to-design e extract-static-html). Stitch MCP, API key e scripts externos não são requisitos desta adaptação.

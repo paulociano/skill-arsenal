@@ -55,3 +55,14 @@ Método sintetizado da [matriz de capacidades do NetWatch](https://github.com/ma
 [GitHub · mattpocock/skills · diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs)
 
 Origem local: [diagnosing-bugs.docx](../diagnosing-bugs.docx).
+
+## Vazamentos de memória em aplicações JS/browser (Chrome DevTools, 2026-12-07)
+
+Para suspeita de crescimento de heap, OOM ou degradação após repetição de jornadas:
+1. Isolar browser/renderer versus processo Node/backend; fixar build, carga e estado inicial.
+2. Capturar baseline após estabilização, repetir a mesma interação em número suficiente para amplificar o sintoma, desfazer a jornada e capturar novamente após estabilização comparável. Quando apropriado, incluir GC controlado e declarar seu efeito.
+3. Comparar resumos de heap e classes com crescimento persistente, depois investigar retainer paths/dominadores e origem da retenção (listeners, timers, closures, DOM destacado, caches). DOM destacado ou pico transitório não prova vazamento.
+4. Corrigir a causa comprovada; repetir a jornada idêntica e verificar tendência de memória retida e comportamento funcional. Não aceitar só uma redução pontual de heap.
+5. Preferir análise resumida e ferramentas de profiling disponíveis a carregar snapshots brutos gigantes no modelo. Sanitizar e proteger snapshots (podem conter secrets/PII), liberar recursos temporários após o diagnóstico. Sem profiler/heap access, declarar hipótese não verificada.
+
+Aceite: repro repetível, evidência de retenção e comparação pós-correção sob condições equivalentes. Near-miss: lentidão sem evidência de crescimento de memória. Fonte: https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/main/skills/memory-leak-debugging (espelho; upstream informado em Chromium DevTools Frontend). Não habilitar flags experimentais ou conectar perfil real do usuário sem autorização.

@@ -135,3 +135,11 @@ Quando o usuário fornecer duas fotografias temporais de pesquisa ou carteira, c
 6. Não tratar scores proprietários como equivalentes e não trocar chamadas pagas por dados de demonstração. Um provider como AlphaGBM depende de acesso real, autorização de consumo e backend disponível. Nunca executar trades a partir da revisão.
 
 **Origem adaptada:** https://github.com/AlphaGBM/skills/blob/main/skills/core/alphagbm-investment-review/SKILL.md e https://github.com/AlphaGBM/skills/blob/main/skills/core/alphagbm-news-impact/SKILL.md.
+
+## Gates de exposição e pós-mortem de decisões táticas (2026-12-07)
+
+Quando o usuário pedir um processo de swing trading ou revisão disciplinada de uma parcela tática, separar a carteira estratégica (objetivos, horizonte, política de alocação) do orçamento de risco tático. Antes de procurar oportunidades, registrar regime de mercado com dados datados, restrições da política de investimento, liquidez, exposição agregada e limites de perda/drawdown já definidos pelo usuário. Se o gate de risco estiver restritivo ou os dados indispensáveis faltarem, suspender novos planos de aumento de risco em vez de forçar o screener a produzir candidatos. Não inventar limiares ou sinais proprietários.
+
+Para cada hipótese que passe pelo gate: registrar tese, invalidação, risco máximo estimado, custos, slippage, exposição e alternativa de não agir. Submeter o plano à revisão humana; simulação ou relatório não envia ordem. Após encerramento total/parcial, registrar resultado e aderência ao plano mesmo em operações lucrativas; separar qualidade da tese, execução, condições de mercado e aleatoriedade. Aprendizados viram hipóteses de regras futuras, não alterações automáticas de estratégia. Se testar, evitar look-ahead/survivorship bias e validar fora da amostra.
+
+Aceite: gate restritivo interrompe a triagem, e pós-mortem inclui ganhos e perdas. Near-miss: revisão de longo prazo sem componente tático. Fonte: https://github.com/tradermonty/claude-trading-skills/tree/main/workflows (swing-opportunity-daily.yaml e trade-memory-loop.yaml). Não executar scripts, utilizar broker, credenciais Alpaca/FMP ou afirmar retorno/eficácia do toolkit.

@@ -66,3 +66,11 @@ Quando a imagem vetorizada será animada (logo reveal, splash, loading ou hover)
 6. Se a tarefa inclui vídeo/HTML animado, passar o SVG aprovado a `ui-motion-design` ou `motion-asset-engineering` para coreografia e QA próprios. Sem engine disponível, não prometer render entregue.
 
 **Origem (A/D, parte metodológica):** https://github.com/vibe-motion/skills/blob/main/pixel2motion/SKILL.md. Scripts e HTML generators externos não foram instalados.
+
+## Backend neural opcional para referências complexas (Unlimited-SVG, 2026-12-07)
+
+Para raster complexo em que tracing por silhueta/segmentação não resolve (ilustração, diagrama ou logo multicor), considerar reconstrução vetorial semântica assistida por modelo como alternativa experimental, somente se houver backend aprovado e realmente acessível. Não substituir Potrace/tracing determinístico para logotipo simples; não confundir redesenho plausível com reprodução geométrica exata.
+
+Preservar arquivo original, proporções e transformação de coordenadas (padding/resize); para conteúdo técnico verificar texto, cotas, geometria, conectividade e ordem de camadas contra referência. Para conteúdo natural, registrar grau de estilização. Renderizar e comparar visualmente, verificar XML completo, viewBox, grupos/paths editáveis, vazados, cores, ausência de raster embutido, scripts, handlers e links externos. Não executar SVG não sanitizado; parse XML sozinho não prova segurança ou fidelidade. Se não houver backend, usar método disponível ou declarar que a conversão complexa não foi executada.
+
+Unlimited-SVG (https://github.com/baidu/Unlimited-SVG, README e infer_hf.py) descreve inferência com Linux/GPU BF16, Transformers/vLLM e download de pesos; exemplo usa trust_remote_code=True e achata transparência. Não baixar/executar código remoto ou transferir imagem a demo sem avaliação, versão fixada e autorização. Reconstrução de alfa e fidelidade devem ser testadas, não presumidas. Aceite: SVG editável e comparação visual/estrutural da mesma referência; near-miss: favicon monocromático com tracing simples.
