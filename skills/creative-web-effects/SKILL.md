@@ -36,7 +36,7 @@ Tratar efeitos criativos como camada de direção visual com orçamento explíci
    - CSS/SVG para composição simples;
    - Canvas para desenho procedural 2D;
    - shader-graphics-engineering para GLSL/WebGL;
-   - Three/R3F quando cena, câmera, geometria e ecossistema 3D justificarem;
+   - Three/R3F quando cena, câmera, geometria e ecossistema 3D justificarem; rotear implementação específica de runtime para `threejs-engineering`;
    - OGL/Curtains-like approach quando um WebGL enxuto ou DOM-to-plane resolver melhor.
 4. Construir prova mínima sem polish.
 5. Testar contraste/legibilidade sobre o efeito.

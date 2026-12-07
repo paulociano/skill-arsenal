@@ -377,6 +377,7 @@ Catálogo de roteamento do Skill Arsenal. Use este arquivo para selecionar candi
 - **team-health-management** — Avaliar sinais operacionais de saúde de equipe e converter problemas de clareza, carga, fluxo, dependências e coordenação em ações de gestão observáveis, sem psicologizar pessoas.
 - **svg-handdrawn-animation** — Animar o desenho progressivo de SVGs com strokes e revelação de fills preservando cores, estrutura e segurança do embed.
 - **ui-motion-design** — Projetar e auditar motion de interface por função, timing, acessibilidade e custo antes de escolher CSS, Motion, GSAP, Rive ou outra tecnologia.
+- **threejs-engineering** — Implementar, depurar e validar cenas, jogos e experiências 3D web em Three.js ou React Three Fiber com grounding de versão, WebGL/WebGPU/TSL, scene graph, assets glTF, interação, animação, lifecycle GPU e profiling.
 - **unity-game-engineering** — Implementar e revisar jogos Unity com grounding de versão, render pipeline, packages, scenes/prefabs, MonoBehaviour/ScriptableObject/ECS, física, 2D/3D e validação no Editor/runtime.
 - **swiftui-modern-ui** — Implementar ou revisar SwiftUI adaptativo com APIs nativas compatíveis com o SDK e deployment target reais.
 - **structural-analysis-modeling** — Estruturar modelos de análise estrutural com geometry, materials, sections, supports, load cases/combinations, mesh, solver assumptions e result checks, exigindo revisão profissional antes de qualquer decisão construtiva.

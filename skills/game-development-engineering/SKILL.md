@@ -9,7 +9,7 @@ description: "Projetar, implementar e validar jogos 2D/3D por loops jogáveis pe
 
 Construir jogos como sistemas iterativos verificáveis, não como uma coleção de scripts isolados. O owner é engine-agnostic e cobre o ciclo de gameplay, cenas/entidades, input, simulação, apresentação, assets, testes e builds.
 
-Use `unity-game-engineering` quando o projeto for Unity. Para shaders, assets 3D e sprites especializados, rotear para os owners existentes.
+Use `unity-game-engineering` quando o projeto for Unity. Para implementação de runtime Three.js/R3F (scene graph, renderer, GLB, lifecycle e profiling específico), use `threejs-engineering`; mantenha gameplay e simulação neste owner. Para shaders, assets 3D e sprites especializados, rotear para os owners existentes.
 
 ## Quando usar
 
