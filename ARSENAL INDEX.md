@@ -301,6 +301,8 @@ Catálogo de roteamento do Skill Arsenal. Use este arquivo para selecionar candi
 - **powerbi-engineering** — Projetar, construir, auditar e versionar soluções Power BI com modelo semântico, DAX, performance, temas, embedding e práticas de ALM conforme ferramentas realmente disponíveis.
 - **presentation-template-adaptation** — Adaptar conteúdo a um deck de referência preservando identidade visual, elementos fixos e capacidade dos layouts.
 - **procedural-3d-reconstruction** — Reconstruir objetos de imagens como modelos procedurais Three.js por estágios e comparação visual com a referência.
+- **procedural-pixel-art-engineering** — Projetar e validar cenas, animações e jogos pixel art procedurais por camadas, formas, materiais, iluminação e movimento, com consistência de pixel grid e QA de frames; usar engine externa apenas se realmente disponível.  
+  `skills/procedural-pixel-art-engineering/SKILL.md`
 - **procedural-game-content** — Projetar e validar geração procedural de níveis, mapas, cidades, dungeons, terrenos e spawns com seeds reproduzíveis, constraints explícitas, validação de jogabilidade e bounded regeneration.
 - **personal-inbox-triage** — Triar uma caixa de e-mail pessoal ou profissional por conversas, compromissos, prioridade e política de resposta, produzindo fila de decisões e rascunhos sem envios implícitos.  
   `skills/personal-inbox-triage/SKILL.md`
