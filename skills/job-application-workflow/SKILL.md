@@ -34,3 +34,16 @@ Quando o usuário trouxer uma vaga e currículo/perfil para avaliar fit, adaptar
 
 ## Proveniência
 Adaptado de https://github.com/ai-job-search-dev/ai-job-search (README consultado em 2026-10-24). Preserva fit assessment, CV tailoring, fluxo drafter–reviewer e preparação de entrevistas. Exclui comandos `/setup`, `/scrape`, `/apply`, ferramentas locais e dependências específicas de Claude Code, portais dinamarqueses e compiladores LaTeX.
+
+
+## Auditoria de currículo e entrevista de evidências (HireReady, 2026-12-07)
+
+Também acionar para revisão aprofundada de currículo sem vaga específica, sem exigir pesquisa de mercado para uma edição pontual.
+1. Congelar a primeira leitura do currículo original: o que um recrutador consegue atribuir ao candidato, o que fica ambíguo e quais trechos sustentam a leitura. Separar qualificação real, apresentação atual e apresentação otimizada; melhorar texto não aumenta experiência.
+2. Quando houver PDF/DOCX e ferramentas disponíveis, extrair texto do original e comparar ordem, títulos, datas, links e bullets com o render. Identificar perdas observadas, não condenar colunas por princípio. OCR não comprova legibilidade por ATS. Não enviar currículo a serviço ATS externo; sem parser, marcar não verificado.
+3. Auditar cada bullet em modo completo: original, ação atribuível, resultado/evidência, lacuna, proposta e questão pendente. Priorizar a pergunta que mais altera a interpretação; perguntar uma de cada vez, somente se respostas plausíveis mudarem o texto. Separar contribuição individual de resultado coletivo, estimativa de medição, tempo de etapa de tempo total, intenção de adoção real. Preservar resultado qualitativo quando não houver números.
+4. Para posicionamento competitivo solicitado, pesquisar vagas atuais e exemplos profissionais públicos comparáveis por função, estágio, geografia e data; documentar amostra, critérios, viés de seleção e fontes. Não exigir 50 pessoas ou 10 empresas como quota universal, não criar percentil populacional a partir de amostra de conveniência, não coletar contatos ou inferir atributos sensíveis. Score de rubrica não é percentil nem probabilidade de contratação.
+5. Entregar diagnóstico antes da revisão quando solicitado; aceitar pedido de reescrita direta usando fatos disponíveis. Exportar DOCX editável se houver ferramenta. Handoff de candidatura somente mediante pedido, com currículo e fatos confirmados, minimização de dados e aprovação antes de envio.
+
+**Should-trigger:** “Audite meu currículo e descubra conquistas que estou subestimando.” **Near-miss:** “Melhore esta frase”; editar diretamente sem pesquisa de pares.
+**Fonte:** [HireReady](https://github.com/Charliecl-Lau/HireReady), README e skills/benchmark-resume/{SKILL,benchmark,interview}.md. Método adaptado sem instalar CLI, copiar templates, assumir Dot conectado ou impor percentis/quotas da fonte.
