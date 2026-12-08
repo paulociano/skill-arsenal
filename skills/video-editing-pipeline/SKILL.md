@@ -212,3 +212,23 @@ A documentação oficial https://www.remotion.dev/docs/ai/skills, atualizada em 
 **Near miss:** 'Corte cinco segundos de um MP4'; FFmpeg segue candidato principal, sem carregar catálogo Remotion.
 
 Proveniência: https://www.remotion.dev/docs/ai/skills e https://github.com/remotion-dev/skills, consultados em 2026-10-24. Nenhuma skill externa foi instalada; apenas o roteamento e os critérios técnicos foram incorporados.
+
+
+## Passagem editorial de diálogo com preservação de sentido (Scarlet, 2026-12-07)
+
+Quando o usuário pedir para limpar diálogos, refazer a montagem de entrevistas, tutoriais ou talking head, antes de aplicar cortes automatizados:
+
+1. **Classificar cada trecho** como fala ao público, retomada/correção, ênfase intencional, ruído/pausa, indicação de produção ou decisão ambígua. A transcrição orienta, mas silêncio no ASR não prova silêncio real: escutar/inspecionar a mídia quando possível.
+2. **Reconstruir a intenção da frase:** em retakes, preservar a versão completa e corrigida e retirar a tentativa abandonada, inclusive seu começo anterior à janela local. Uma repetição para ênfase ou uma pergunta-resposta válida não é erro.
+3. **Proteger contexto:** não descartar hooks gravados fora de ordem, ressalvas, exemplos únicos, segues ou instruções feitas deliberadamente ao espectador só por estarem ao lado de conversa de bastidor.
+4. **Pré-visualizar costuras:** conferir gramática da frase resultante, áudio e sincronismo labial, ataque de consoantes, cortes que deixam sílabas ou fragmentos soltos e pequenas ilhas de diálogo entre dois cortes. Ampliar respiro em silêncio real ou remanejar quando o sentido exigir.
+5. **Revisão localizada:** manter decisões ambíguas numa fila `needs_review` com trecho original, proposta, motivo, riscos e alternativa reversível; exibir antes/depois quando houver runtime real. Não declarar corte aprovado por um score do modelo.
+6. **Persistência e não destruição:** registrar `source_id + source_range → output_range`, versão da EDL, aprovação, cortes mantidos/rejeitados e timestamps. Render parcial de região afetada pode acelerar iterações, mas só alegar cache/incremental render se implementado e comprovado.
+
+Separar passes de diálogo, mix, colorização, legendas, B-roll e motion: autorizar um não autoriza os demais. A engine Scarlet e seus comandos `/dialogue-pass`, `timeline_propose` e `adjustCut` são específicos do aplicativo e **não** estão presumidos disponíveis no ChatGPT.
+
+**Should-trigger:** "retire erros e pausas desta gravação, mas não perca ressalvas e correções do entrevistado".
+
+**Near-miss:** "gere uma thumbnail estática para o vídeo" (não acionar edição de diálogos).
+
+**Fonte:** [Forward-Future/scarlet](https://github.com/Forward-Future/scarlet), principalmente `skills/dialogue-pass/SKILL.md` e `skills/README.md` (2026-12-07). Metodologia adaptada, sem importar ou instalar o aplicativo.
