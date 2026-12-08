@@ -71,3 +71,13 @@ Requer Node.js 18+ disponível. O destino precisa ser novo; não sobrescreve. Pr
 ## Parcimônia e limites
 
 Começar com dois blocos conectáveis, validar em contexto e só então expandir a biblioteca. Não carregar todas as skills, gerar imagens desnecessárias, instalar MCP ou modificar projeto consumidor por padrão. Evidência distingue: especificado, gerado, estruturalmente verificado, visualmente aprovado e integrado ao runtime.
+
+
+## Edições transacionais e diagnóstico de cenas (rust-blender-mcp, 2026-12-07)
+
+Quando houver ferramenta real de edição 3D conectada, inspecionar primeiro a cena/objetos selecionados, unidades, materiais, topologia e destino de export. Preferir operações tipadas e limitadas a execução arbitrária de Python. Agrupar alterações relacionadas em transação/undo quando suportado; registrar diff de objetos, transforms, materiais e arquivos, conferir invariantes e reverter falhas sem sobrescrever fonte. Sem transação nativa, usar cópia/checkpoint verificável, não fingir atomicidade.
+- QA por vistas rotuladas (frente/lado/oblíqua), clay/wireframe, orientação de faces, UV/material e medições conforme o defeito; combinar inspeção visual e geométrica, não confiar em thumbnail única.
+- Validar cada export e render solicitado no destino, não apenas resposta de sucesso da ferramenta. Se conexão remota for autorizada, autenticação e canal protegido; token sem criptografia não protege transporte. Preferir read-only para diagnóstico e desabilitar execução arbitrária quando possível.
+- [rust-blender-mcp](https://github.com/EL4CTEO/rust-blender-mcp) é referência opcional para Blender 4.2+; seus batches, undo, render e ferramentas de inspeção não são presumidos disponíveis no ChatGPT. Não instalar nem abrir bridge externa sem avaliação/autorização.
+
+**Should-trigger:** produção de kit com Blender conectado e mudanças em lote que precisam de rollback e QA por vistas. **Near-miss:** gerar manifesto de assets sem editor 3D; não exigir MCP.
