@@ -50,3 +50,10 @@ Adaptada de https://github.com/LayrKits/Sprite-Pipeline.
 Directional/reaction sheets e alpha validation adaptados de https://github.com/nilbuild/page-mascot.
 
 Origem local: [sprite-sheet-pipeline.docx](../sprite-sheet-pipeline.docx).
+
+
+## Master editável, tags e revisão em cena (Cosprite, 2026-12-07)
+
+Quando produzir sprites para um jogo, preservar master editável separado da sheet exportada, quando viável: dimensões, paleta quando pertinente, layers, frames, duração por frame, tags de animação, pivot e transparência. Usar representação textual versionável apenas quando adequada ao estilo (pixel art pode usar matrizes de índices de paleta); não obrigar arte raster detalhada a virar texto. Definir manifesto de export por engine, com IDs e tags estáveis, frame rects, ordem, timing e pivôs; validar importador real quando disponível. Revisar onion skin ou sobreposição de frames para jitter, preview de ciclos, e composição em cena com escala, parallax, efeitos de hit e contraste em contexto; não confundir visualização com integração jogável. Preservar fontes e alterações humanas, gerar novas versões sem sobrescrever assets aprovados. Sem editor real, entregar arquivos/manifesto e previews que possam ser efetivamente produzidos.
+
+Should-trigger: criar e revisar múltiplas animações de um personagem para Godot/Unity/Phaser. Near-miss: imagem isolada sem animação. Fonte: https://github.com/gracelungu/cosprite (README, formato sprite/scene JSON); não presumir editor, CLI de agente, servidor local ou exportador instalado.
