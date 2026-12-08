@@ -81,3 +81,10 @@ Quando houver ferramenta real de edição 3D conectada, inspecionar primeiro a c
 - [rust-blender-mcp](https://github.com/EL4CTEO/rust-blender-mcp) é referência opcional para Blender 4.2+; seus batches, undo, render e ferramentas de inspeção não são presumidos disponíveis no ChatGPT. Não instalar nem abrir bridge externa sem avaliação/autorização.
 
 **Should-trigger:** produção de kit com Blender conectado e mudanças em lote que precisam de rollback e QA por vistas. **Near-miss:** gerar manifesto de assets sem editor 3D; não exigir MCP.
+
+
+## Oracle de render independente da estética (Jolteon, 2026-12-07)
+
+Em QA de render de assets/cenas, quando houver acesso a câmera, geometria e pixels, definir checks mensuráveis de enquadramento, clipping, distância/clearance da câmera, oclusão do sujeito, exposição (mediana de luminância e proporções de pixels escuros/saturados), valores não finitos e convergência quando path tracing for aplicável. Registrar câmera, backend, resolução, seed, parâmetros, limites contextuais e evidência por check. Um render aprovado numericamente não substitui inspeção visual, fidelidade de material ou gameplay; cenas deliberadamente escuras/ocluídas exigem contrato específico. Comparar backends no mesmo asset, câmera, qualidade e hardware; não extrapolar benchmarks publicados. Sem acesso a geometria ou pixels, marcar checks bloqueados. Considerar renderer headless CPU como opção de preview somente quando disponível e autorizado.
+
+Should-trigger: validar lote de renders 3D com câmera fixa e detectar assets cortados/ocultos. Near-miss: avaliar apenas manifesto sem render. Fonte: https://github.com/wrong-nebula/jolteon (README, oracle strict); não presumir CLI, MCP, Metal/Vulkan ou equivalência a Blender.
