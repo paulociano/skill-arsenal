@@ -68,3 +68,10 @@ Sem forma confiável de iniciar ou dirigir o fluxo, reportar o pré-requisito em
 
 ## Origem adaptada
 Metodologia inspirada em `openclaw/agent-skills`, especialmente `behavior-validator`, adaptada às ferramentas reais do ChatGPT.
+
+
+## Migração por replay diferencial (Go Anything, 2026-12-07)
+
+Em port de linguagem/framework ou substituição de implementação, congelar uma versão autorizada do original e capturar contratos por unidade/rota antes da reescrita. Registrar entradas, retornos, tipos de erro, stdout/stderr e efeitos relevantes em fixtures sintéticas ou redigidas; controlar relógio, RNG, timezone e dependências quando possível. Rodar original e substituto em ambiente de teste isolado, nunca em dados vivos. Comparar casos normais, limites, traps semânticos e holdout não usado na implementação; normalizar somente diferenças explicitamente aceitas (não descartar mensagens de erro automaticamente). Preservar fallback para o original, ativar gradualmente e medir desempenho end-to-end incluindo bridge/serialização. Gate exige paridade observada, testes próprios, ausência de stubs/respostas hardcoded e contrato de integração; divergência bloqueia promoção. Registrar cobertura e desconhecidos, não alegar equivalência universal. Se não houver runtime, fornecer plano e fixtures, sem declarar replay executado.
+
+Should-trigger: migrar serviço Python para Go preservando comportamento. Near-miss: escrever serviço novo sem original, usar contrato de requisitos. Fonte: https://github.com/boracomet/go-anything (README, skills/go-anything/SKILL.md, docs/STATUS.md); não instalar CLI/MCP, não assumir suporte de todos os comandos ou linguagens.
