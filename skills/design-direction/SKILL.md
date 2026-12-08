@@ -108,3 +108,14 @@ Comparar no contexto real da página, com vizinhos, tokens e conteúdo plausíve
 Entregar matriz neutra de nome, posição no eixo, contexto adequado e trade-off, sem predileção estética implícita. Após a seleção, promover uma direção e remover seletor, alternativas rejeitadas e código temporário, verificando o diff. Não presumir integração automática com Figma, navegador ou Claude Code.
 
 Fonte: https://github.com/jakubkrehel/skills/tree/main/skills/variant .
+
+
+## Âncora visual e diferenciação (DesignTaste, 2026-12-07)
+
+Para direção visual baseada em várias referências, escolher uma **âncora de coerência** (ou sistema já aprovado) para papéis tipográficos, densidade, grid, superfícies e tokens; atribuir a referências secundárias somente padrões específicos, com justificativa. Evitar colagem de sistemas incompatíveis.
+- Registrar a relação observada e a transformação proposta por referência; quando houver acesso ao código/DOM, medir valores em vez de adivinhar por screenshot. Se não houver, distinguir aproximação de medição.
+- Antes de construir um redesign relevante, apresentar moodboard conciso e âncora proposta quando uma escolha humana mudar materialmente o resultado; se autonomia já autorizada, declarar escolha e continuar.
+- Comparar o resultado com a tese visual e o sistema escolhido, não com uma meta de cópia pixel a pixel. Exigir narrativa, conteúdo, assets e elemento assinatura específicos do produto; se trocar os nomes tornar as páginas indistinguíveis, diferenciar mais. Não replicar identidade, layouts distintivos ou assets sem autorização.
+- Rejeitar a regra de que toda decisão deve vir de referência ou maioria do setor: requisitos, acessibilidade, marca e inovação justificada podem prevalecer. Preservar decisões em DESIGN.md/contrato existente, sem criar BRAND.md concorrente nem publicar regras internas por padrão.
+
+**Fonte:** [DesignTaste](https://github.com/ethanplusai/designtaste), README e skills/design-taste/SKILL.md. Galeria [designtaste.wtf](https://designtaste.wtf/) é radar opcional; MCP, Playwright e scripts não presumidos. **Should-trigger:** redesign com referências visuais conflitantes. **Near-miss:** ajuste pontual de cor em design system já definido.
