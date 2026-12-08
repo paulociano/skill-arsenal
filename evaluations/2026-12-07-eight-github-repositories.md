@@ -1,0 +1,23 @@
+# Avaliação em lote: oito repositórios (2026-12-07)
+
+Método: ARSENAL INDEX.md → arsenal-autopilot → leitura estática dos READMEs e skills candidatas, comparação com owners existentes. Nenhum instalador, serviço, benchmark ou código externo executado. Revisão proporcional de riscos documentados; não é auditoria integral de segurança.
+
+| Fonte | Classe | Decisão / owner | Evidência e limites |
+|---|---|---|---|
+| [HireReady](https://github.com/Charliecl-Lau/HireReady) | A/B | UPDATE_EXISTING: job-application-workflow | README 389f7428, benchmark-resume/SKILL f18be780, benchmark.md df108177, interview.md b42766bf. Primeira leitura congelada, parsing local, entrevista de evidência por bullet. Rejeitadas quotas rígidas e percentis populacionais de amostras não representativas. Dados pessoais, CLI e Dot não presumidos. |
+| [Tetheron](https://github.com/tetheron/tetheron) | D | KEEP_EXTERNAL_REFERENCE | README 2f616837. Android/Linux, SMS, notificações, arquivos, clipboard, chamadas e espelhamento. ADB, daemon, rede e permissões sensíveis; sem acesso a dispositivo ou mensagens. Não é uma skill portátil. |
+| [DesignTaste](https://github.com/ethanplusai/designtaste) | A/B/D | UPDATE_EXISTING: design-direction | README 89385c66, SKILL 9b34e2bb. Uma âncora de sistema e referências secundárias por componente; rejeitada etapa de clone fiel como requisito, maioria do setor como autoridade e publicação obrigatória de brand docs. MCP/Playwright não presumidos. |
+| [ConnectChats](https://github.com/ConnectChats/ConnectChats) | D | KEEP_EXTERNAL_REFERENCE | README e44c7fe. Integra WhatsApp/Telegram/Slack com busca e drafts; repo público contém núcleo criptográfico, restante privado. Criptografia em repouso não é E2EE; plaintext na recepção e uso, metadados não selados e chaves acessíveis em sessão ou sem passkey conforme documentação. Sem conectar contas; não validar segurança do serviço por leitura parcial. |
+| [willphan-skills](https://github.com/willdphan/willphan-skills) | A/D | UPDATE_EXISTING: video-editing-pipeline | README ff0e0baf, ui-wireframe-reveal/SKILL 2ae6834b. Receita específica de reveal em plano único, 3 beats, render por tempo e quatro stills antes do render. Sem importar scripts, dial server, Figma bridge ou garantir renderer. |
+| [Lakeserve](https://github.com/contrastdata/lakeserve) | D | KEEP_EXTERNAL_REFERENCE | README f310caf4. SQL sobre Iceberg, Spark Connect/HTTP, local ou distribuído; projeto declarado preview. Instalação shell, serviços persistentes, catálogo e object storage requerem avaliação, credenciais e runtime próprios. Sem reproduzir benchmarks. |
+| [rust-blender-mcp](https://github.com/EL4CTEO/rust-blender-mcp) | A/D | UPDATE_EXISTING: ai-3d-asset-factory | README 7e48d7fb. Operações tipadas, batch transacional, scene diff, rollback, diagnósticos geométricos e visuais. Blender 4.2+, bridge, execução Python e transporte remoto exigem controles; token TCP sem criptografia não basta. Desempenho anunciado não reproduzido. |
+| [frex](https://github.com/antonarhipov/frex) | D | KEEP_EXTERNAL_REFERENCE | README bb7ca0fa. Árvore Git, diff de branch e editor junto ao coding agent; revisão de diff já é prática do Arsenal. Rex, Python, Git e mudanças de configuração local; não instalar. |
+
+## Implementações publicadas
+
+- [032f7e26](https://github.com/paulociano/skill-arsenal/commit/032f7e264e5d12d5727eae33e9fc52e183219dfd): skills/job-application-workflow/SKILL.md, auditoria de currículo e entrevista de evidências.
+- [0d3eee28](https://github.com/paulociano/skill-arsenal/commit/0d3eee285eb32842ad7d82ff4a785a8fad488e29): skills/design-direction/SKILL.md, âncora visual e diferenciação.
+- [fa727198](https://github.com/paulociano/skill-arsenal/commit/fa727198d36ce890be91d38024ad09402974acd6): skills/video-editing-pipeline/SKILL.md, reveal de interface em plano único.
+- [84b78951](https://github.com/paulociano/skill-arsenal/commit/84b789516feaa8e4409bda8b63ae36ed3cd5a4f5): stacks/ai-3d-asset-factory/STACK.md, edição transacional e diagnóstico de cenas.
+
+Todos são incrementos de owners existentes. Não criada skill/stack nova; índice mantém as rotas existentes. Casos should-trigger e near-miss incluídos nas quatro seções. Segurança: CAUTION / static_only para as adaptações metodológicas, sem aprovação de instalação de ferramentas originais. Quatro referências externas mantidas. Sem testes de runtime ou auditoria integral dos scripts externos.
