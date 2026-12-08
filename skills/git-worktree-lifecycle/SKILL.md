@@ -142,3 +142,20 @@ Combina com:
 ## Provenance
 
 Adaptada principalmente de obra/superpowers, nas skills using-git-worktrees e finishing-a-development-branch. ECC (affaan-m/ECC) foi usado como contraste para branching, merge/rebase e colaboração. O Arsenal preserva isolamento, baseline, escolha explícita de integração, provenance e cleanup seguro, removendo dependências de hooks, diretórios e comandos específicos de outros harnesses.
+
+
+## Resíduos de agentes fora da worktree (walle, 2026-12-07)
+
+Quando o pedido envolver recuperar espaço ocupado por sessões de coding agents, ampliar a inspeção **somente mediante acesso legítimo ao filesystem** para snapshots de undo, scratch clones, temporários, packs Git e worktrees abandonadas. Isto não autoriza apagar caches globais ou arquivos do usuário.
+
+1. **Provar proveniência:** relacionar candidato a uma sessão/workspace de agente ou artefato regenerável documentado; nome de pasta, idade e volume isolados não provam que é lixo.
+2. **Classificar risco:** sem perda (duplicata comprovada), regenerável, órfão comprovado ou exige julgamento. Trabalho de autoria desconhecida é sempre “exige julgamento”.
+3. **Aplicar gates por candidato:** janela sem escrita, nenhum processo/worker usando o caminho, nenhum writer Git ativo, nenhuma proteção explícita de pasta, nenhum arquivo não commitado ou commit não publicado em checkouts associados, permissões adequadas. Um gate desconhecido bloqueia a exclusão.
+4. **Preparar revisão:** apresentar caminho/identificador, tamanho *medido*, categoria, evidência, resultado de cada gate e ação proposta; separar dry-run da remoção real.
+5. **Pedir aprovação específica** para toda limpeza destrutiva, mesmo quando regenerável. Se autorizado, preferir mecanismo de exclusão com recibo/log e recuperação quando disponível. Nunca converter “limpe a branch” automaticamente em autorização para varrer todo o disco.
+6. **Verificar resultado:** medir bytes efetivamente liberados, registrar os caminhos alterados e preservar evidências de itens retidos. Se a origem do crescimento continuar ativa, tratar a causa sem exclusão em loop.
+
+**Should-trigger:** “Meu coding agent encheu o disco com worktrees e snapshots antigos; identifique o que posso limpar.”  
+**Near-miss:** “Apague a pasta de fotos” ou “Faça o merge do PR”: não ativar a varredura de resíduos.
+
+**Portabilidade e fonte:** padrão de gates observado em [sidharthrajaram/walle](https://github.com/sidharthrajaram/walle), README e `skills/walle/SKILL.md` (consulta de 2026-12-07). O binário `walle`, a análise via Claude/Codex, o daemon periódico e a interface macOS **não** são capacidades presumidas do ChatGPT. Sem ferramenta de leitura/remoção autorizada, entregar checklist e plano, não fingir limpeza.
