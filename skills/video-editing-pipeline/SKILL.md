@@ -232,3 +232,16 @@ Separar passes de diálogo, mix, colorização, legendas, B-roll e motion: autor
 **Near-miss:** "gere uma thumbnail estática para o vídeo" (não acionar edição de diálogos).
 
 **Fonte:** [Forward-Future/scarlet](https://github.com/Forward-Future/scarlet), principalmente `skills/dialogue-pass/SKILL.md` e `skills/README.md` (2026-12-07). Metodologia adaptada, sem importar ou instalar o aplicativo.
+
+
+## Reveal de interface em plano único (willphan-skills, 2026-12-07)
+
+Quando o usuário pedir teaser de uma UI, painel ou componente em estilo wireframe → produto, usar uma sequência curta e editável, não uma simulação de uso real.
+1. Partir de frame estruturado autorizado ou screenshot; reconstruir camadas editáveis, conservar hierarquia e estados do produto e declarar aproximações. Não copiar logos/assets alheios ou dados sensíveis.
+2. Default adaptável de 8 s: 0–3 s desenho progressivo da estrutura; 3–5 s elevação/assentamento de poucos controles semanticamente prioritários e transição ao design final; 5–8 s hold legível do produto com microanimação verdadeira ou claramente demonstrativa. Ajustar câmera, ângulo, fundo e duração ao formato e à marca; vidro não é obrigatório.
+3. Definir composição como função do tempo/frame, com parâmetros versionáveis de câmera, timing, easing e layers. Evitar capturar screen recording em tempo real quando o objetivo é render determinístico.
+4. Antes de render custoso, gerar e inspecionar quatro stills (estrutura completa, elementos elevados, UI revelada, último frame) ou storyboard claramente identificado se não houver renderer. Validar enquadramento, texto, contraste, identidade, ordem dos beats e ausência de pop/clipping; revisar timeline quando o feedback for temporal.
+5. Renderizar somente com runtime autorizado e realmente disponível. Verificar resolução, fps, duração, codec, frames de transição e último hold; não alegar MP4, captura Figma ou teste sem arquivo/evidência. Sem runtime, entregar storyboard, contrato de frames e instruções reproduzíveis.
+
+**Should-trigger:** “Crie um teaser revelando esta tela a partir do wireframe.” **Near-miss:** “Anime o hover deste botão” (ui-motion-design) ou filme multishot completo (workflow geral).
+**Fonte:** [willphan-skills](https://github.com/willdphan/willphan-skills), README e skills/ui-wireframe-reveal/SKILL.md. Não copiar scripts, DialKit, Figma bridge ou presumir Chromium/FFmpeg.
