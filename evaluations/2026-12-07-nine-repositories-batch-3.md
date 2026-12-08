@@ -1,0 +1,22 @@
+# Avaliação de nove repositórios — lote 3 (2026-12-07)
+
+Método: índice canônico, arsenal-autopilot, READMEs e documentos específicos de Go Anything, comparação com owners existentes. Evidência estática; nenhum instalador, binário, serviço ou benchmark externo executado. Não é auditoria integral de segurança.
+
+| Fonte | Classe | Decisão | Evidência, dependências e limites |
+|---|---|---|---|
+| [esp32-euicc](https://github.com/cyyself/esp32-euicc) | D | KEEP_EXTERNAL_REFERENCE | Firmware eUICC ESP32-S3 para infraestrutura de teste SGP.26 e PKI própria autorizada; README 9a08fc15. Hardware, toolchain, credenciais e flashing; certificados públicos de teste não servem para operadoras de produção. Não importar como skill; referência para 3gpp-standards-research. |
+| [Pawn](https://github.com/d3xvn/pawn) | D/B | KEEP_EXTERNAL_REFERENCE | README bfa2627c. Transformer de xadrez sem busca, máscara de movimentos ilegais, avaliação holdout; benchmark de puzzles e Elo declarado com ressalvas sobre repetição e ausência de histórico. Referência de ML/game AI; não reproduzido. |
+| [wasmdroid](https://github.com/Aditya1404Sal/wasmdroid) | D | KEEP_EXTERNAL_REFERENCE | README 8809e1cb. Android em browser via WASM, snapshots, OPFS, proxy de rede, requisitos de browser/memória e arm64. Não pressupor acesso ao emulador nem compatibilidade universal de APK. |
+| [Tokedex](https://github.com/ArtificialAnalysis/Tokedex) | D/B | KEEP_EXTERNAL_REFERENCE | README c8a6bce7. Gateway multi-provider, roteamento por benchmarks, traces, budgets, chaves, retries. model-routing-gateway e llm-observability-evaluation já cobrem princípios; benchmark externo não garante qualidade no domínio. Docker/Node, credenciais, dados de prompts e custos exigem autorização. |
+| [Claude Wrapped](https://github.com/nateherkai/claude-wrapped) | D/B | KEEP_EXTERNAL_REFERENCE | README 4696cfe9. Retrospectiva anual de logs/exportações com narrativa e share card. Referência de visualização e uso; histórico incompleto, custos estimados e rankings não representativos; não alterar retenção, acessar logs privados ou publicar cards sem autorização. |
+| [Jolteon](https://github.com/wrong-nebula/jolteon) | A/D | UPDATE_EXISTING: ai-3d-asset-factory | README 3f2df14c. Renderer headless Rust CPU/WASM/GPU e oracle de invariantes. Incorporados checks de câmera/oclusão/exposição/finitude/convergência; não importar binário, MCP ou aceitar benchmarks sem teste pareado. |
+| [Go Anything](https://github.com/boracomet/go-anything) | A/D | UPDATE_EXISTING: behavior-contract-validation | README 80a3be9f, SKILL 07f4a17f, STATUS f1350412. Replay diferencial por unidade, fixtures, controle de não determinismo, holdout, gates anti-stub, fallback e benchmark incluindo bridge. Projeto em desenvolvimento; original executado pode ter efeitos, usar ambiente isolado e dados de teste. Sem instalar CLI ou presumir suporte de comandos. |
+| [RTM](https://github.com/dofastted/rtm) | D | KEEP_EXTERNAL_REFERENCE | README d7f65505. Task Manager Rust com coleta em background, cache, tray, substituição reversível. Release inicial, testes Windows reais incompletos, executável não assinado e alteração de registro com privilégio. Não instalar nem substituir gerenciador do usuário. |
+| [Cosprite](https://github.com/gracelungu/cosprite) | A/D | UPDATE_EXISTING: sprite-sheet-pipeline | README 100456cc. Editor de sprites, master JSON, layers, tags, pivôs, frame durations, preview em cena e layouts por engine. Servidor local executa agentes e shells; não expor, instalar ou conceder acesso. Incorporados contratos editáveis e QA, não scripts. |
+
+## Mudanças publicadas
+- [5ff16050](https://github.com/paulociano/skill-arsenal/commit/5ff1605037718f31cf462d356e1a091c705b4744) — skills/behavior-contract-validation/SKILL.md: migração por replay diferencial.
+- [893a76b7](https://github.com/paulociano/skill-arsenal/commit/893a76b7a587376afdeb2c4287d4a2d67803e1b7) — stacks/ai-3d-asset-factory/STACK.md: oracle de render independente de estética.
+- [caf8efc1](https://github.com/paulociano/skill-arsenal/commit/caf8efc1dd8e0352ee67d61aef2d27a012246e39) — skills/sprite-sheet-pipeline/SKILL.md: master editável, tags e revisão em cena.
+
+Três incrementos em owners existentes, seis referências, zero skills novas. Rotas atuais suficientes. Cada incremento tem should-trigger, near-miss e condições de evidência; não foram executados testes funcionais. Segurança das adaptações: CAUTION/static_only, não aprovação de instalação das fontes.
