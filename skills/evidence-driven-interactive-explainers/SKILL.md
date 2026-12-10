@@ -1,12 +1,12 @@
 ---
 name: evidence-driven-interactive-explainers
-description: Construir explicações interativas de mecanismos biológicos, físicos ou mecânicos, com estrutura fiel, modelo computável, referências rastreáveis, limites científicos explícitos e QA visual/acessível.
+description: Construir explicações interativas de mecanismos biológicos, físicos, mecânicos ou conceituais (algoritmos e sistemas), com estrutura fiel, modelo computável, referências rastreáveis, limites científicos explícitos e QA visual/acessível.
 ---
 
 # Evidence-driven Interactive Explainers
 
 ## Trigger
-Quando o usuário pedir uma figura, simulação, mecanismo animado ou explicação interativa de funcionamento biológico, físico, técnico ou mecânico. Não acionar para ilustrações decorativas, dashboards de métricas ou diagramas estáticos simples.
+Quando o usuário pedir uma figura, simulação, mecanismo animado ou explicação interativa de funcionamento biológico, físico, técnico, mecânico ou conceitual (algoritmo, sistema ou processo). Não acionar para ilustrações decorativas, dashboards de métricas ou diagramas estáticos simples.
 
 ## Objetivo
 Fazer a interação explicar uma relação causal verificável, sem usar animação convincente como substituto de evidência.
@@ -36,3 +36,13 @@ Metodologia adaptada de:
 - https://github.com/Garinmckayl/anima (evidência, limites biomédicos, modelos explicativos e acessibilidade)
 
 Não pressupõe Claude Code, kits JS originais, Three.js, navegador de captura, Chrome ou ffmpeg disponíveis no host.
+
+## Estúdio interativo verificável e aprendizagem ativa (Visualize)
+
+- Escolher representação por necessidade pedagógica: corte/3D quando topologia espacial for essencial; 2D manipulável quando estados, algoritmos, fluxos ou relações abstratas forem centrais. Não obrigar 3D por estética.
+- Antes de construir, fixar fatos de referência, topologia, parâmetros/unidades e limites. Um único modelo puro de estado alimenta cena, indicadores, narração e respostas; testar estados típicos, extremos e invariantes. Separar controle do usuário de parâmetros de variante para evitar sobrescrita.
+- Estruturar a sequência em poucos passos de revelação progressiva: orientar, destacar mecanismo, pedir previsão antes de revelar, manipular variável, observar consequência, propor microdesafio com resposta derivada do modelo e explicar o erro. Limitar anotações simultâneas pela legibilidade.
+- Gate de conteúdo: conferir fidelidade conceitual, geometria/topologia, modelo, texto e desafio conjuntamente. Gate visual separado: conferir enquadramento, contraste, colisão de rótulos, responsividade e interação. Quando houver revisores independentes reais, entregar evidências distintas a cada um; autorrevisão não conta como revisão independente. Capturar versão/identificador do artefato e screenshots reais somente se o runtime permitir; corrigir e retestar a versão alterada.
+- Entregar HTML/SVG ou visualização interativa quando suportado; narração é opcional e depende de TTS disponível. Nunca simular execução de Chrome, Kokoro, scripts, agentes paralelos ou aprovação externa.
+**Should-trigger:** explicar cache LRU por estados manipuláveis e desafio de previsão; explicar uma bomba com corte espacial e modelo de fluxo. **Near-miss:** desenho decorativo ou gráfico estático sem relação causal.
+**Fonte:** https://github.com/Aaryan1524/Visualize/blob/main/SKILL.md (blob 5daa5b2cf93f653b6fa34de25db360f130c7cf92; 2026-12-09). Metodologia adaptada, sem instalar kit, scripts ou dependências.
