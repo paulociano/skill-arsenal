@@ -34,3 +34,11 @@ Diagnóstico da versão/backend, decisões e trade-offs, patch ou código com de
 
 ## Proveniência
 Adaptado de [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95) (MIT), revisão 0e181866f095b5f06d005133876e926515390d95; metodologia e referências seletivas, não instalação do pacote de terceiros. Consulte a avaliação em [evaluations](../../evaluations/cloudai-x-threejs-skills-2026-12-07.md).
+
+## Look development cinematográfico e diagnóstico temporal (Three.js Cinematic Scenes, 2026-12-09)
+
+Para uma cena Three.js com objetivo cinematográfico, começar por brief de referência (lente/FOV, perspectiva, iluminação, atmosfera, paleta, escala, materiais, formato e hardware). Estabelecer hero camera e blockout, depois separar luz, materiais, atmosfera e passes de lente; confirmar color management/tone mapping e ordem de passes. Escolher somente efeitos necessários e testar A/B com câmera, exposição e tempo fixos; não importar parâmetros de golden hour, film grain ou cadeia completa como defaults universais, especialmente em jogos estilizados.
+- Inspecionar crops em resolução adequada, frames vizinhos e sequências em tempo real: shimmer, banding, ghosting em bordas de profundidade, vazamento de blur, sombras incoerentes e clipping de highlights. Diagnosticar causas por desativação isolada de passes. Distinguir efeitos físicos, aproximações e custo.
+- Para trailer seekable, explicitar relógio mestre, seed e sampling determinístico. Simulação dependente do histórico exige checkpoints/replay, não mera função de tempo. Render offline com subframes não demonstra FPS interativo; comparar profiles e verificar build/variant realmente aprovado.
+- Referência sintética de lookdev pode propor mudanças de iluminação e material, mas não prova geometria ou fidelidade; preservar composição/identidade contratadas. Publicação exige autorização. Sem browser/GPU/encoder, entregar código e checks previstos, não alegar render.
+Should-trigger: recriar concept art em cena cinematográfica Three.js e investigar motion blur com halos. Near-miss: sprite 2D ou lógica de gameplay sem renderer. Fonte: https://github.com/michaelheina/threejs-cinematic-skill-for-agents (SKILL.md blob 8e1293607c55dd90959d67dadbeef162fb1b2a0b). Sem importar shaders, assets, presets ou scripts.
