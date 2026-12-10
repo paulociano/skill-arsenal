@@ -208,3 +208,12 @@ Para pipelines autorizados de segmentação/tracking de objetos em vídeo ao viv
 - Exigir finalidade autorizada, minimização/retenção e proteção de imagens; não usar como autorização para vigilância de pessoas. Confirmar GPU/runtime, licença e origem dos pesos antes de execução.
 
 Should-trigger: desenhar serving de segmentação de objetos em vários fluxos de vídeo. Near-miss: recortar uma imagem estática ou editar um clipe simples. Fonte: https://github.com/aryamandarda/tamserve (README e docs/how-it-works.md). SAM, PyTorch, pesos, câmeras e GPUs não foram executados/importados; resultados publicados são dos autores.
+
+## Transformações em espaço de pesos (Theta, 2026-12-09)
+
+Quando a tarefa envolver compressão, representação latente, reconstrução ou otimização de redes por seus pesos, tratar a transformação como hipótese experimental, não como equivalência funcional:
+- Fixar arquitetura, checkpoint original, licença dos pesos, tarefa, dataset e split; separar modelos vistos no treino do transformador de arquiteturas/checkpoints realmente held-out.
+- Comparar original, reconstruído e refinado com baseline direto de otimização; medir desempenho funcional por tarefa (accuracy/loss, calibração, robustez), não apenas erro de reconstrução dos tensores. Considerar simetrias/permutação de parâmetros quando relevantes.
+- Medir passos, wall-clock, compute total, memória e custo de encode/decode/refinement; reduzir passos não implica acelerar tempo total. Reportar seeds e casos que degradam, sem extrapolar resultados de CNN para LLMs.
+- Preservar checkpoint original e bloquear promoção se quality gates falharem; verificar licença e procedência de cada peso, evitar carregamento de pickle/código remoto não confiável.
+Should-trigger: avaliar codec latente para compressão de redes. Near-miss: inferência quantizada convencional sem transformação de espaço de pesos. Fonte: https://github.com/weightspacelabs/theta (README blob dc9fa29099d859bef03534264857860d06cd539f). PyTorch, checkpoints e benchmarks não executados.
