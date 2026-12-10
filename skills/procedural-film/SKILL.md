@@ -1,6 +1,6 @@
 ---
 name: procedural-film
-description: "Criar curtas animados por código (Canvas/HTML/Web Audio) — inclusive filmes de lançamento de produto — com direção a partir do produto real, três direções, tratamento em beat grid, render determinístico e revisão quadro a quadro."
+description: "Criar curtas animados por código (Canvas/HTML/Web Audio ou Blender/Python quando disponível) — inclusive filmes de lançamento de produto — com direção a partir do produto real, três direções, tratamento em beat grid, render determinístico e revisão quadro a quadro."
 ---
 
 # procedural-film
@@ -12,7 +12,7 @@ Transformar um tema em um curta animado procedural, normalmente vertical e curto
 ## Quando usar
 
 - o usuário pedir um filme/animação curta feita proceduralmente;
-- a entrega for HTML/canvas, vídeo renderizado ou ambos;
+- a entrega for HTML/canvas, animação 3D, vídeo renderizado ou ambos;
 - o visual puder ser construído por código em vez de depender de assets externos;
 - ritmo, cortes e áudio precisarem obedecer a uma timeline determinística.
 
@@ -190,3 +190,13 @@ Para curtas narrados compostos de fotos, documentos, mapas, números e cards em 
 7. Usar imagens próprias, licenciadas ou domínio público com provenance. Efeitos sonoros sintéticos não dispensam QA de mixagem; não importar instalador `curl | bash`, dependências Skia, ffmpeg, fontes ou downloader só para aplicar este método.
 
 **Should-trigger:** minidocumentário narrado com fotos, mapas e sincronização de destaques a palavras. **Near-miss:** simples montagem de footage existente, cujo owner é `video-editing-pipeline`. **Prova:** timeline/cue sheet, checagem de fatos/credit, stills/strip e sync audiovisual comprovado.
+
+## Produção 3D dirigida por contratos e previews (Blender Procedural Animation, 2026-12-09)
+
+Para curta 3D, filme de personagem ou anúncio de produto com runtime 3D disponível, aplicar o mesmo contrato de timeline a Blender/Python ou equivalente, sem obrigar reconstrução procedural de todos os assets.
+- Converter brief e referências em critérios observáveis por shot; aprovar storyboard ilustrado/animatic quando necessário. Qualificar rig pelas ações exigidas (poses-chave, alcance, deformação, contatos) antes da animação detalhada.
+- Congelar interface de geometria (nomes de objetos, pivôs, escala, rest pose, controles, materiais/slots), câmera e timeline por versão; separar responsabilidades de modelagem, rig, atuação, lookdev, staging e finishing. Delegar somente com ferramentas reais, ou executar em sequência.
+- Aprovar still de set, still integrado e trecho animado barato; bloquear final se intenção, silhueta, peso, timing, contatos ou integração falharem. Physics settling pode resolver repouso; movimento hero pode ser keyframed para controle artístico. Registrar tolerâncias e decisões, sem transportar proporções/paleta de outro filme.
+- Revisar poses isoladas, playback à velocidade de entrega e frames consecutivos nos contatos/transições. Separar critérios técnicos (medidas, versões, integridade do render) de julgamento perceptual; autorrevisão não é review independente. Preservar aprovação por versão e invalidar somente quando mudança material afetar o contrato.
+- Se Blender, codecs, hardware, playback ou escuta não estiverem disponíveis, entregar storyboard, código e plano de QA sem alegar render ou inspeção. Para contatos animados, usar game-animation-engineering.
+Should-trigger: comercial 3D de montagem/explosão de produto ou curta de personagem. Near-miss: montagem de vídeo já gravado. Fonte: https://github.com/remi-kailli/blender-procedural-animation-skill (pilot SKILL.md b1a4e8edf7143d6eb0276b9f773eccb74d55723e). Sem importar suíte/scripts ou presumir Hermes/subagentes.
