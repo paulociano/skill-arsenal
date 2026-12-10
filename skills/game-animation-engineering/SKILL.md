@@ -79,3 +79,11 @@ Se root motion controla deslocamento:
 ## Provenance
 
 Consolidada de Unity Animation Rigging, Unity.Animation.Samples e padrões de runtime animation observados em Animancer. Preserva state/blending, rig constraints, ownership de movimento e validation sem exigir package específico.
+
+## Poses-chave e contatos transportados pelo alvo (Blender Procedural Animation, 2026-12-09)
+
+Para interação animada com mãos, pés, garras ou outros apoios, definir intenção, alcance do rig e fases approach → establish → hold → release. Aprovar poses-chave por silhueta, peso, suporte e intenção antes de interpolar.
+- Nomear owner de corpo/rig/extremidades e espaço de referência. Durante hold em objeto móvel, expressar anchor no referencial local do alvo e transportar pela transformação avaliada; não fixar arbitrariamente em world space ou suavizar o apoio após lock.
+- Definir tolerâncias proporcionais à escala antes da revisão; testar alcance, orientação/normal (palma/polegar quando aplicável), distância, deslizamento relativo e interpenetração. Ponto próximo não prova contato de superfície completo; inspecionar malha avaliada, crops, ângulos e frames intermediários.
+- Se alvo for inalcançável, propor ajuste de pose, prop ou rig com owner responsável; não alongar membro ou mudar design silenciosamente. Retestar após alteração de pai, escala, rig, alvo ou câmera; não confundir contato visual com hitbox de gameplay.
+Should-trigger: personagem segurando alavanca móvel ou pisando em plataforma. Near-miss: troca de sprite sem contato/rig. Fonte: https://github.com/remi-kailli/blender-procedural-animation-skill (three-d-hands-contacts SKILL.md 466057bacfcee99a57c674fd8de9a4a49972c5a5). Nenhum script, rig ou Blender importado.
