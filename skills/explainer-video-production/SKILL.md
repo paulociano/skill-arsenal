@@ -38,3 +38,11 @@ Para Reel puramente short-form use `ai-reels-production`. Para direção de shot
 
 ## Provenance
 Adaptada de https://github.com/vincentsch/explainroo, preservando narration-first timing, word/marker synchronization, still/contact-sheet review e audiovisual verification sem exigir Kokoro, Whisper, Chrome, FFmpeg ou o runtime original.
+
+## Linguagem visual, composição multi-aspect e QA de texto (Explainer Video, 2026-12-09)
+
+Para filme explicativo por código, escolher representação conforme conceito: gráfico preciso quando escala numérica importar, metáfora espacial/3D quando relação causal ou proporção se beneficiar, diagrama quando topologia dominar, UI real para demo. Fazer storyboard com um foco por beat, transições motivadas pelo significado e gancho factual; não impor estética de criador, ritmo fixo ou dashboards proibidos universalmente. Metáfora rotulada não substitui escala ou evidência; números e features devem vir de fontes reais.
+- Registrar textos/labels com IDs, bounding boxes, cue temporal e hierarquia; validar clipping, sobreposição, contraste, leitura em tamanho final e duração útil. Compor 16:9 e 9:16 separadamente quando ambos pedidos; não assumir crop serve. Verificar frames representativos, transições, blank/frozen frames inesperados e legibilidade de captions.
+- Usar timeline determinística (tempo explícito, RNG seeded, eventos sonoros) com timestamps de voz realmente medidos, não inventados. Definir loudness conforme destino e mix, não fixar -14 LUFS universal. Procedural Foley e trilhas requerem direitos e revisão de mix.
+- Repositório → launch film: auditar README/demo e claims reais, escolher recursos comprováveis, evitar UI inventada apresentada como produto; nunca executar código do repo só para gerar trailer. Aplicar procedural-film para implementação/render. Sem browser/GPU/TTS/FFmpeg disponíveis, entregar script/storyboard/código conforme pedido, não prometer MP4 ou custo zero total.
+Should-trigger: vídeo comparando milhão e bilhão com escala física e composição vertical/horizontal. Near-miss: explicação textual simples. Fonte: https://github.com/kaomei/explainer-video (SKILL.md 5a8a403b720576cd25ef8c39920d199289b7abf2). Sem instalar templates, CLI, MCP ou assets.
