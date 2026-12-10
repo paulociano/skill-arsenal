@@ -122,3 +122,12 @@ Ao validar SFX, trilhas ou áudio sincronizado com vídeo:
 5. Não pressupor CLI, MCP, modelos de áudio, dataset de SFX ou capacidade de escuta que não estejam realmente acessíveis.
 
 Metodologia inspirada em https://github.com/Leonxlnx/earshot (2026-10-18), sem importar sua infraestrutura ou banco de efeitos.
+
+## Partitura procedural e música adaptativa reproduzível (Walzer)
+
+Quando trilha original programática agregar valor, separar composição/receita (BPM, compasso, duração em barras, seed, instrumentos, notas, camadas) de partitura compilada e backend de reprodução. A partitura inspecionável é o contrato musical; validar eventos, duração, intensidade por camada, limites de ganho e loop antes do render.
+- Mapear sinal de gameplay a intensidade musical com smoothing/hysteresis, transições de frase ou barra, layers com fades e fallback. A música não controla regras do jogo.
+- Comparar render de referência e playback de destino nas mesmas fixtures e versão do motor; testar determinismo quando prometido, ausência de clicks na emenda, clipping, headroom, áudio sob pause/resume e custo de engine + samples. Não confundir render offline correto com equivalência comprovada em device.
+- Versionar sintaxe/API e conferir licenças do motor e de cada sample/asset separadamente. Só produzir música original ou material licenciado. Usar biblioteca específica apenas quando realmente instalada ou em projeto cuja integração foi pedida, com docs da versão; sem motor disponível, entregar score/receita ou código sem afirmar reprodução/escuta.
+**Should-trigger:** trilha original de boss que ganha camadas conforme intensidade e mantém loop contínuo. **Near-miss:** escolher música pronta sem síntese.
+**Fonte:** https://github.com/DominikScholz/walzer (README blob 4ca2d36e3b3b4fff2990f3e1642a73fce46db313; 2026-12-09). Sem importar motor WASM, samples ou pacote.
