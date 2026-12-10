@@ -178,3 +178,13 @@ Para transformar uma ideia de jogo em primeiro protótipo jogável:
 **Proveniência adicional:** fluxo `/prototype` de [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios), avaliado em 2026-11-10. Não requer seus 49 agentes, hooks, scripts nem `.claude/settings.json`.
 
 **Proveniência:** metodologias de `MengTo/Skills` (`build-game-inventory`, `build-threejs-enemy-systems`, `design-action-combat`, `build-game-map-editor`, `test-playable-web-games`), avaliadas em 2026-10-15. Não presume Three.js, navegador, sessões de teste ou ferramentas instaladas.
+
+## Jogos de aprendizagem: conhecimento como regra decisiva (Game-Anything)
+
+Quando o objetivo for ensinar por jogo (não apenas entretenimento), definir um contrato de aprendizagem com IDs de objetivos, fontes, regra de domínio, escolha do jogador, consequência observável, feedback causal e critério de transferência.
+- A mecânica deve exigir aplicação do conceito para obter bons resultados; pontos, quizzes e decoração não substituem essa relação.
+- Criar um caso contrastante e uma variante de teste sem a regra decisiva: se remover a regra não alterar o resultado esperado, a alegação pedagógica não está demonstrada. Testar estratégias dominantes que permitam vencer ignorando o conceito, cobertura das regras, dificuldade e reinício.
+- Validar onboarding com objetivo e regras, primeira interação e partida completa; observar jogadores reais quando disponíveis, registrar build/feedback/fix, e oferecer nova tentativa com estado inicial controlado. Não inferir aprendizagem de taxa de vitória isolada; testar transferência para cenário novo quando houver evidência.
+- Separar teste de execução, fidelidade de domínio e aprendizagem humana. Não presumir que harness ga, GameHub, agente RL, browser ou mod loader está instalado; mods de terceiros requerem autorização e playtest no jogo real.
+**Should-trigger:** ensinar custo de oportunidade por decisões de estoque com restrições e consequências; **near-miss:** jogo narrativo sem objetivo didático.
+**Fonte:** https://github.com/HKUDS/Game-Anything (README blob 9aa00039b3b149cf6704cca6728a686fc6786573; 2026-12-09). Sem importação de templates, mods ou CLI.
