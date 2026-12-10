@@ -1,6 +1,6 @@
 ---
 name: procedural-3d-reconstruction
-description: "Reconstruir objetos de imagens como modelos procedurais Three.js por estágios e comparação visual com a referência."
+description: "Reconstruir objetos e cenas de imagens como modelos procedurais Three.js ou Blender/Python quando disponível por estágios e comparação visual com a referência."
 ---
 
 # procedural-3d-reconstruction
@@ -81,3 +81,12 @@ Crítica independente, quando autorizada e disponível, deve receber imagens e c
 Parar por critérios verificáveis e budget do projeto, não por piso artificial de horas ou nota inalcançável. Preservar a melhor versão e investigar regressões visuais antes de expandir. Não importar bans estéticos, proibição de assets ou ausência de texto sem requisito do usuário.
 
 Origem adaptada: https://github.com/Leonxlnx/cook, SKILL.md e referências de target, rounds e rules, consultados em 2026-11-12. Sem instalar script, exigir críticos/subagentes ou prometer operação noturna.
+
+## Reconstrução por camadas e views não observadas (Unrender, 2026-12-09)
+
+Para reconstruir foto de objeto/cenário como cena 3D editável, escolher Blender/Python, Three.js ou outro runtime conforme entregável e disponibilidade. Em reconstrução code-first, manter fonte versionada de cena e parâmetros; arquivo renderizado/exportado é derivado. Em edição nativa de cena aprovada, manter contrato de ownership e não sobrescrever a fonte.
+- Gate L0 câmera: estimar pose, focal/FOV e perspectiva com linhas e dimensões conhecidas; declarar escala ou calibração incerta. L1 layout: blockout e relações espaciais. L2 geometria: modelo neutro sem materiais, comparação de contornos, proporções, profundidade e contatos. L3/L4 materiais e luz: validar separadamente. L5 efeitos de captura: exposição, tone mapping, blur/noise somente após resolver estrutura.
+- Em cada gate, renderizar da câmera de referência com aspecto preservado e vistas complementares/turntable para revelar profundidade incorreta, backs ausentes, interseções e geometria disfarçada por textura. Registrar diferenças localizadas e revisar antes de avançar; não tratar métrica de pixels como aceite perceptual.
+- Distinguir superfícies observadas, inferidas e não verificáveis; referências sintéticas de vistas ocultas são propostas, não evidência. Usar assets/modelagem neural quando melhor atender ao brief, sem importar proibições do projeto-fonte. Preservar privacidade e direitos das fotos/texturas.
+- Entregar código/cena editável, render comparativo e vistas adicionais apenas conforme escopo e capacidade real; verificar clean rebuild/export quando possível. Sem Blender/Cycles/browser/renderer, entregar código e plano de validação, não declarar fidelidade visual medida.
+Should-trigger: reconstruir quarto de fotografia com câmera equivalente e orbit. Near-miss: edição raster sem pedido 3D. Fonte: https://github.com/chingswy/unrender (SKILL.md blob 92989e3e5acd5ea774688a33c3139c2b5b1e8562). Sem executar curl|sh, tmux, Codex externo ou scripts.
