@@ -160,6 +160,8 @@ Catálogo de roteamento do Skill Arsenal. Use este arquivo para selecionar candi
   `skills/set-continuity/SKILL.md`
 - **character-continuity** — Manter personagens recorrentes visualmente on-model ao longo de páginas, cenas ou séries usando bíblia de identidade, atlas/referências, seleção da referência mais próxima e QA de continuidade.
 - **cad-parametric-modeling** — Modelar geometria CAD 2D/3D com sketches restritos, parâmetros, features, B-Rep/CSG, referências estáveis e desenhos derivados, preservando editabilidade e intent geométrico.
+- **circuit-breadboard-engineering** — Converter esquemas e netlists de eletrônica educacional de baixa tensão em layouts de protoboard e instruções de montagem, verificando pinagem, conectividade e limites de segurança.  
+  `skills/circuit-breadboard-engineering/SKILL.md`
 - **cinematic-visual-direction** — Projeta shots para landing pages, apresentações e vídeos por enquadramento, câmera, profundidade, movimento, duração, transições e continuidade.
 - **coding-agent-engineering** — Projetar e avaliar coding agents interativos com repo context seletivo, edição em patches, Git, testes, LSP/symbol context, tool boundaries, sessões e verificação sem confundir geração de código com engenharia concluída.
 - **codebase-design** — Projetar ou refatorar módulos profundos com interfaces pequenas, seams explícitos, alta alavancagem, locality e testabilidade, evitando abstrações rasas e pass-through.
