@@ -300,7 +300,7 @@ Catálogo de roteamento do Skill Arsenal. Use este arquivo para selecionar candi
 - **payment-billing-operations** — Projetar e analisar operações de pagamentos e billing com payment intents, routing, retries, idempotency, invoices, subscriptions, metering, reconciliation, refunds, dunning e controles antes de qualquer movimentação real de valor.
 - **powerbi-engineering** — Projetar, construir, auditar e versionar soluções Power BI com modelo semântico, DAX, performance, temas, embedding e práticas de ALM conforme ferramentas realmente disponíveis.
 - **presentation-template-adaptation** — Adaptar conteúdo a um deck de referência preservando identidade visual, elementos fixos e capacidade dos layouts.
-- **procedural-3d-reconstruction** — Reconstruir objetos de imagens como modelos procedurais Three.js por estágios e comparação visual com a referência.
+- **procedural-3d-reconstruction** — Reconstruir objetos e cenas de imagens como modelos procedurais Three.js ou Blender/Python quando disponível, por estágios e comparação visual com a referência.
 - **procedural-pixel-art-engineering** — Projetar e validar cenas, animações e jogos pixel art procedurais por camadas, formas, materiais, iluminação e movimento, com consistência de pixel grid e QA de frames; usar engine externa apenas se realmente disponível.  
   `skills/procedural-pixel-art-engineering/SKILL.md`
 - **procedural-game-content** — Projetar e validar geração procedural de níveis, mapas, cidades, dungeons, terrenos e spawns com seeds reproduzíveis, constraints explícitas, validação de jogabilidade e bounded regeneration.
@@ -317,7 +317,7 @@ Catálogo de roteamento do Skill Arsenal. Use este arquivo para selecionar candi
 - **project-complexity-management** — Diagnosticar focos de complexidade técnica, organizacional e externa e definir intervenções proporcionais às evidências.
 - **project-health-review** — Revisar saúde de projetos por evidências de entrega, marcos, dependências, bloqueios, riscos, aging e próximas ações sem esconder incerteza em uma nota única.
 - **project-planning** — Transformar objetivos em plano executável com outcomes, workstreams, marcos, dependências, caminho crítico, capacidade, riscos e critérios de conclusão sem falsa precisão.
-- **procedural-film** — Criar curtas animados por código (Canvas/HTML/Web Audio) — inclusive filmes de lançamento de produto — com direção a partir do produto real, três direções, tratamento em beat grid, render determinístico e revisão quadro a quadro.
+- **procedural-film** — Criar curtas animados por código (Canvas/HTML/Web Audio ou Blender/Python quando disponível) — inclusive filmes de lançamento de produto — com direção a partir do produto real, três direções, tratamento em beat grid, render determinístico e revisão quadro a quadro.
 - **pwa-engineering** — Projetar, revisar e validar Progressive Web Apps por installability, manifest, service worker, caching, offline/update lifecycle, storage, resiliência, performance e experiência de instalação sem confundir PWA com um score ou framework.
 - **progressive-delivery-verification** — Planejar e verificar exposição progressiva de releases com canary, blue/green, cohorts, feature flags, métricas, acceptance tests, promotion/abort gates e blast radius controlado sem confundir deploy com sucesso.
 - **production-go-live** — Planejar e executar a ida de uma aplicação para produção com inventário de dependências, approval gates, verificação, handoff, drift check e teardown seguro.
