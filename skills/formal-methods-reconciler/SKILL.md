@@ -47,3 +47,13 @@ Adaptada de [mizchi/skills · formal-methods-reconciler](https://github.com/mizc
 Executable reference como source of truth inspirado em [penberg/titania](https://github.com/penberg/titania), sem importar runtime, modelo ou acesso de shell sem confirmação.
 
 Origem local: [formal-methods-reconciler.docx](../formal-methods-reconciler.docx).
+
+## Correspondência semântica e auditoria de axiomas (Formal Papers)
+
+Para prova matemática ou claim de software formalizado, registrar separadamente:
+1. Correspondência: versão da fonte, enunciado informal, definições formais, quantificadores, hipóteses, domínio e diferenças/simplificações. Conferir se o enunciado formal é realmente o pretendido.
+2. Verificação: ferramenta e versão, declaração exata, resultado efetivamente observado, placeholders/obrigação de prova pendente. Em Lean, verificar também uso de sorry e dependências transitivas de axiomas, incluindo declarações assumidas de teoremas externos (megatheorems).
+3. Garantia: uma prova aceita pelo kernel demonstra o enunciado formal sob as dependências registradas, não a fidelidade à fonte nem a verdade de axiomas não demonstrados. Classificar dependência como demonstrada, assumida ou não inspecionada; não apresentar artefato AI-generated como auditoria do artigo original.
+Sem Lean/Lake/verificador real, produzir plano de verificação e análise de correspondência, não certificação.
+**Should-trigger:** reconciliar uma formalização Lean de artigo com seu teorema original. **Near-miss:** revisão bibliográfica sem alegação de prova formal.
+**Fonte:** https://github.com/google-deepmind/formal-papers (README blob 8b53466c79c788d0c73766850b9fe1ef39d6a7e4; 2026-12-09). PaperLib e Lean não importados.
