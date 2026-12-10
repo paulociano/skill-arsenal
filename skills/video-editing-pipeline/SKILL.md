@@ -245,3 +245,8 @@ Quando o usuário pedir teaser de uma UI, painel ou componente em estilo wirefra
 
 **Should-trigger:** “Crie um teaser revelando esta tela a partir do wireframe.” **Near-miss:** “Anime o hover deste botão” (ui-motion-design) ou filme multishot completo (workflow geral).
 **Fonte:** [willphan-skills](https://github.com/willdphan/willphan-skills), README e skills/ui-wireframe-reveal/SKILL.md. Não copiar scripts, DialKit, Figma bridge ou presumir Chromium/FFmpeg.
+
+## Seleção e QA de ASR local (tstt, 2026-12-09)
+
+Para transcrição de mídia sensível ou restrição offline, comparar CPU/WASM/GPU local e serviço externo somente se autorizado. Fixar modelo/checkpoint, quantização, idioma, licença, corpus autorizado, dispositivo, threads e versão. Medir RTF (tempo de processamento/duração do áudio), cold load, pico de RAM incluindo pesos mapeados, WER/CER com mesma normalização, sotaques/ruído e termos críticos (nomes, valores, números). Separar tempo de lote de latência streaming e taxa de erro de acurácia temporal; se cortes/legendas dependem de timestamps ou diarização, verificar esses recursos e alinhamento independentemente. Verificar offline efetivo e destinos de download/cache/retenção; não presumir privacidade apenas pelo marketing. Reusar transcript somente com fingerprint e versão do ASR; revisar trechos incertos contra áudio, preservar consentimento e não inventar palavras.
+Should-trigger: escolher transcrição offline para ligações ou captions. Near-miss: editar vídeo sem fala. Fonte: https://github.com/spelabs-ai/tstt (README blob 1f459dd3ebe56bd91720101ab763b925c19d6575). Motor C99, WASM e pesos não instalados; números publicados não replicados.
