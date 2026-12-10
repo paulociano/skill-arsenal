@@ -90,3 +90,11 @@ Tornar builds grandes previsíveis, reproduzíveis e incrementais por dependênc
 ## Provenance
 
 Consolidada de Bazel, Pants and Dagger patterns: dependency graph, hermetic/repeatable execution, content-addressed caching and explicit artifacts. Não exige nenhum desses runtimes.
+
+## Preflight Rust e gates não mascaráveis (OhMyRust, 2026-12-09)
+
+Em projeto Rust, inventariar toolchain/edition/targets, lockfile, workspace, linker, RUSTC_WRAPPER e cache antes de configurar. Escolher uma estratégia de wrapper compatível, evitando sobreposição não documentada; medir build clean/incremental e uso de target por worktree. Limpeza de cache deve ser escopada, reversível quando possível e autorizada; não remover artefatos de outros trabalhos.
+- Revisar riscos de código Rust conforme contexto: panic por unwrap/expect em fluxos recuperáveis de produção, erros descartados, clones usados para ocultar problemas de ownership, locks síncronos através de await e bloqueio do executor. Exigir invariantes justificadas para unsafe e waivers de lint específicos, com motivo e escopo; não impor ban universal a testes ou invariantes comprovadas.
+- Definir gates de fmt, clippy, testes/doctests, dependências/licenças e unsafe (Miri ou equivalente quando aplicável). Registrar comando, versão, exit status, config, commit e cobertura; skipped/unavailable/degraded não são PASS. Não afrouxar lints, apagar testes ou mudar features para produzir green falso.
+- Migração para Rust exige profiling e equivalência de contratos/fixtures antes de substituir módulos; toolchain e crates opcionais só conforme docs da versão.
+Should-trigger: Rust workspace com builds lentos e agentes alterando gates. Near-miss: projeto não Rust sem intenção de migração. Fonte: https://github.com/agnogad/ohmyrust (SKILL.md blob 10a7c8b26371a8532caaed73a94cd7037151d0ca). Sem instalar CLI/MCP, wrappers, hooks ou alterar projetos consumidores.
