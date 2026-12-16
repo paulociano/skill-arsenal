@@ -68,6 +68,10 @@ sand3d é backend opcional para objetos procedurais sobre bpy, não substituto a
 
 Origem: https://github.com/Sandflow-ai/sand3d (README.md e docs/api.md, 2026-11-12); sem instalar biblioteca ou copiar código.
 
+## Variações procedurais reproduzíveis
+
+Ao gerar vegetação, terreno ou outras famílias com aleatoriedade, registrar seed por etapa geradora, parâmetros e versões do backend e do exportador. Preservar a configuração de uma variante aprovada para reconstruí-la e mudar apenas o seed da etapa que se quer variar. Para validar uma regeneração, comparar contagens, limites espaciais e encaixes no mesmo ambiente. Exigir igualdade de bytes só se o contrato do exportador a garantir. Um modelo estático sem aleatoriedade dispensa esse controle. Referência metodológica: https://github.com/Sandflow-ai/sand3d, README e API consultados em 2026-12-16.
+
 ## Rodadas comparáveis por referência
 
 Para builds visuais guiados por referências, criar uma matriz curta: referência, vista, câmera/FOV, enquadramento, proporção, iluminação/horário e atributos a preservar. Distinguir reprodução autorizada de composição de inspiração; o brief define o que comparar, sem impor cópia de todo elemento. Fixar presets por vista e reutilizá-los em cada rodada. Comparações lado a lado devem preservar aspecto e explicitar letterbox/crop, nunca esticar a imagem para parecer equivalente.

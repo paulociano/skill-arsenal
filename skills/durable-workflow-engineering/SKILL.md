@@ -151,4 +151,6 @@ Propagar identidade causal e contador de saltos por toda a cadeia de eventos, in
 
 Configuração inválida pode manter a última versão válida somente se essa política for explícita e visível; pause/resume deve registrar eventos ignorados e separar replay deliberado de catch-up automático.
 
-Origem: https://github.com/KKKKhazix/agent-autoloop (README e SECURITY.md, 2026-11-12). Padrões portáteis; não instala daemon nem fornece execução autônoma ao ChatGPT. askFirst no prompt não é enforcement; MCP de aprovação não deve ser disponibilizado ao agente que aprova a própria execução.
+Para diagnosticar reativações repetidas, registrar em cada turno a regra, o identificador causal, o motivo da retomada (timer, resposta humana ou evento externo) e o consumo efetivamente reportado. Agrupar contagem e consumo por regra e motivo numa janela declarada e manter IDs de turnos para inspeção. Marcar consumo ausente como desconhecido. Um timer que dispara repetidamente sem avanço deve aparecer separado das retomadas por aprovação.
+
+Origem: https://github.com/KKKKhazix/agent-autoloop (README e SECURITY.md, 2026-11-12. Diagnóstico por motivo de retomada adaptado do README em inglês, 2026-12-16). Padrões portáteis; não instala daemon nem fornece execução autônoma ao ChatGPT. askFirst no prompt não é enforcement; MCP de aprovação não deve ser disponibilizado ao agente que aprova a própria execução.

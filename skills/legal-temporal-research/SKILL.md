@@ -19,6 +19,7 @@ Jurisdição e nível federativo, dispositivo ou tema identificável, data do fa
 2. **Classificar a história.** Separar texto vigente com versões, somente atual, reconstruído por emendas, texto original promulgado e somente metadados. Não reconstruir uma versão histórica a partir de corpus que não a sustenta.
 3. **Fixar o tempo jurídico.** Distinguir edição/promulgação, publicação, entrada em vigor, revogação e data da decisão. Data do commit ou atualização da cópia não é vigência. Confirmar regras transitórias, retroatividade ou efeitos sobre casos pendentes nas fontes pertinentes, sem inferir só pela cronologia.
 4. **Ler versão e mudanças.** Localizar dispositivo na data e atos que o alteraram. Verificar correções do corpus, renumerações, mudanças de caminho, revogações e restaurações; separar correção editorial da cópia de alteração legislativa. Diff e blame de Git são pistas de proveniência, não autoridade jurídica.
+   - Se uma correção posterior mudar o texto ou a data atribuída a uma versão antiga, registrar a data de vigência corrigida e quando a correção entrou na fonte consultada. Quando a pergunta for sobre o que era possível conhecer à época, verificar também qual versão estava publicada ou acessível na data de corte. Usar o histórico da cópia apenas como pista e indicar lacuna se faltar evidência contemporânea.
 5. **Verificar origem oficial.** Abrir fonte do legislador/órgão competente e confirmar texto, identificador e locator. Link que mostra só texto atual não prova versão histórica. Quando faltar versão oficial histórica, declarar a lacuna e identificar reconstrução/arquivo como tal; nunca fabricar URL, inciso ou citação.
 6. **Separar precedentes.** Identificar tribunal, caso, data, dispositivo e versão aplicada. Mudança posterior do texto é sinal para revisão, não prova automática de superação do precedente. Não confundir decisão judicial com lei nem ausência em um corpus com inexistência de precedente.
 7. **Controlar resultados parciais.** Percorrer partes/cursores relevantes, registrar corpora não pesquisados, limites de tempo e truncamento. Resultado vazio em busca parcial não fundamenta inexistência jurídica.
@@ -33,6 +34,7 @@ Usar busca web e fontes oficiais atuais para afirmações jurídicas. Global Law
 - Should-trigger: “Qual era o texto deste artigo em 2022 e o que mudou depois?” → versão temporal e fonte oficial, com cobertura explícita.
 - Near-miss: “Revise a clareza deste contrato” → não executar pesquisa histórica sem necessidade.
 - Corpus só atual + pedido histórico → declarar falta de suporte, procurar fonte histórica.
+- Data de vigência corrigida em edição posterior → distinguir a reconstrução atual da evidência que estava disponível na data de corte.
 - Busca parcial sem resultado → não declarar inexistência.
 - Lei alterada após julgamento → não declarar precedente inválido por esse fato isolado.
 
