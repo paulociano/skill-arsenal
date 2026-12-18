@@ -267,3 +267,15 @@ Para UI/CSS/JS no navegador, quando a feature ou o suporte entre browsers for re
 7. Usar scans automáticos de padrões legados apenas para modernização ampla; validar falsos positivos manualmente e **não** interpretar uma varredura parcial como auditoria completa.
 
 Exemplo de should-trigger: implementar popover acessível com requisitos Safari/Firefox. Near-miss: alterar SQL, pipeline CI ou apenas traduzir texto de uma página. Evidência: implementação compatível + testes/inspeção no runtime; leitura de documentação sozinha é `static_only`.
+
+
+## Onboarding de produto sem confundir briefing e design (Flawless UI/UX 3.0)
+
+Complementa o init do gate Impeccable, sem criar outro gate ou documento obrigatório.
+
+- **Inicialização explícita:** recuperar o registro de produto autoritativo no escopo do projeto (PRODUCT.md, docs/product.md ou equivalente indicado pelo usuário). Inspecionar rotas, copy, assets e stack antes de perguntar. Se não houver registro substantivo ou ele for apenas um template vazio, confirmar com o usuário somente lacunas materiais (até três questões agrupadas por rodada, ou uma confirmação breve da leitura do produto). Respostas já fornecidas e delegações explícitas contam; não tratar silêncio como confirmação de fatos desconhecidos.
+- Registrar propósito, público, tarefas prioritárias, oferta/capacidades reais, restrições, fatos de marca, fontes e decisões abertas, distinguindo observado, confirmado, delegado e hipótese. Reutilizar o documento existente; se necessário e autorizado, criar PRODUCT.md. Não duplicar registros, inventar métricas/social proof/integrações, incluir segredos ou preencher DESIGN.md como efeito colateral. Reabrir e conferir o registro após salvar. Se somente leitura, indicar persistência pendente.
+- Init isolado termina com o registro do produto, sem desenhar ou construir tela. Se o init foi necessário para uma criação ampla/redesign, retomar a tarefa original com o contexto confirmado sem repetir perguntas. Para ajuste pontual ou review-only, usar o contexto existente e não bloquear o trabalho com onboarding nem editar arquivos durante revisão.
+- Antes de criação/redesign amplo cuja macroestrutura esteja aberta, considerar internamente três organizações de conteúdo realmente distintas (não três paletas), escolher pela tarefa prioritária e sustentar a mesma tese nas regiões e estados restantes. Não apresentar alternativas ou reabrir escolhas aprovadas sem necessidade. Em UI de dados, conferir escopo de agregação, períodos, unidades, sinais e valores ausentes antes de alterar composição; semântica correta precede polish.
+
+**Origem:** [smokeeaasd/flawless-ui-ux](https://github.com/smokeeaasd/flawless-ui-ux), v3.0.0, SKILL.md e references/init.md/project-context.md, 2026-12-18. Adaptado ao contexto e ferramentas disponíveis, sem CLI, hooks ou diretório .flawless-ui-ux. Should-trigger: criar produto amplo sem briefing substantivo ou inicializar contexto explicitamente. Near-miss: alterar contraste de um botão, revisar sem editar ou aplicar marca aprovada.
