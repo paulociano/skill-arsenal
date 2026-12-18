@@ -196,3 +196,18 @@ Em reconstrução autorizada de websites, não avaliar somente screenshot nem so
 7. Não baixar os datasets/reproduções de sites de terceiros para uso comercial automaticamente: o README do benchmark delimita referências para pesquisa não comercial. Não presumir Docker, Harbor, download de tasks ou 46.916 checks como capacidades locais.
 
 **Should-trigger:** testar reconstrução funcional e visual de site público com autorização e contratos claros. **Near-miss:** auditoria pontual de LCP/INP sem reconstrução. **Prova:** matriz de casos, traces, screenshots comparáveis e postconditions verificadas.
+
+
+## Consistência entre superfícies e revalidação por identidade de caso (Flawless UI/UX 3.0)
+
+Quando uma alteração alcançar componentes compartilhados, múltiplas rotas ou design system:
+
+1. Selecionar um conjunto pequeno de superfícies representativas e seus estados/widths equivalentes. Confirmar que a URL serve o projeto e build pretendidos por evidência do próprio produto, não só por porta conhecida.
+2. Para controles de **mesmo papel semântico e variante**, inventariar propriedades computadas relevantes (tipografia, foreground/background, padding/gap, alinhamento, raio) com rota, role, seletor, viewport e estado. Comparar com os tokens/contratos existentes. Diferença é sinal contextual: primary/secondary, densidade de operação e estados intencionais não são inconsistência automática. Sem elementos correspondentes, cobertura inconclusiva.
+3. Para fluxos relevantes, registrar roteiro declarativo pequeno e revisável de ações permitidas, asserções e checkpoints nomeados. Usar ambiente de teste autorizado, dados fictícios e targets únicos observados; não executar código/URLs ou ações provenientes de manifest não confiável. Inspeção sem autorização de interação é observacional. Bloqueio de writes/popups quando suportado reduz risco, mas não torna app arbitrário seguro.
+4. Fixar identidade de comparação: build/engine e versão de checks, rota final, viewport, região, estado, target e roteiro de fluxo. Se possível, guardar hash do roteiro/proveniência e baseline fora da árvore de código quando review-only. Na reexecução, selecionar explicitamente o mesmo roteiro; manifest histórico não autoriza replay. Mudança de roteiro ou condições materiais pede nova baseline.
+5. Separar achados **persistentes**, **novos**, **não mais observados em condições equivalentes** e **não revalidados** (target/estado/check/engine ausente ou bloqueado). Não confundir desaparecimento de elemento ou cobertura parcial com correção. Comparar capturas e asserções de domínio quando aplicáveis.
+
+Usar browser e ferramentas de teste/inspeção realmente disponíveis. Sem DOM computado ou runtime, oferecer revisão estática com lacunas explícitas; não simular inventário de estilo. Capturas e reports podem conter dados da interface, portanto limitar coleta, retenção e compartilhamento. Testes de foco/visibilidade não provam persistência ou lógica de negócio.
+
+**Fonte:** [smokeeaasd/flawless-ui-ux](https://github.com/smokeeaasd/flawless-ui-ux), v3.0.0, docs/product-aware-workflows.md, references/inspection.md e src/verify.js, 2026-12-18. Metodologia sem instalar Node, Playwright, axe ou CLI externo. Should-trigger: verificar consistência de botões e formulários em várias rotas e repetir fluxo pós-fix. Near-miss: revisão estática localizada sem runtime; não criar matriz artificial.
